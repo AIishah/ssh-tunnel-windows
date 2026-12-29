@@ -1,6 +1,7 @@
 # Builds dist\SshTunnel-Setup.exe. The target PC needs neither .NET nor the project files.
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path "$PSScriptRoot\core\sing-box.exe")) { & "$PSScriptRoot\get-singbox.ps1" }
+if (-not (Test-Path "$PSScriptRoot\core\geosite-ir.srs") -or -not (Test-Path "$PSScriptRoot\core\geoip-ir.srs")) { & "$PSScriptRoot\get-rules.ps1" }
 
 $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe", "$env:ProgramFiles\Inno Setup *\ISCC.exe",
     "$env:LOCALAPPDATA\Programs\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -Last 1

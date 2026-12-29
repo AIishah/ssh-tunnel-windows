@@ -46,7 +46,8 @@ sealed class TunnelSession : IDisposable
             Log?.Invoke($"Socket buffers: send={p.SendBuffer}, receive={p.ReceiveBuffer}");
         }
         var udpPort = UdpGwBridge.Start(p.LocalPort);
-        await _singBox.StartAsync(singBoxPath, SingBoxConfig.Build(p, server, port, ip, dnsServer, udpPort));
+        await _singBox.StartAsync(singBoxPath, SingBoxConfig.Build(p, server, port, ip, dnsServer, udpPort,
+            Path.GetDirectoryName(singBoxPath)!));
         await started.Task.WaitAsync(TimeSpan.FromSeconds(30), ct); // creating TUN takes a while
         FlushDns(); // drop answers cached before the tunnel
     }

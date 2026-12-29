@@ -80,7 +80,8 @@ static class SingBoxConfig
     /// TUN (all traffic) and local HTTP/SOCKS proxy -> SSH. "server" is where sing-box dials
     /// (the buffer relay when enabled); "serverIp" is the real server, which stays outside TUN.
     /// </summary>
-    public static string Build(Profile p, string server, int serverPort, IPAddress serverIp, DnsServer dnsServer, int udpPort)
+    public static string Build(Profile p, string server, int serverPort, IPAddress serverIp, DnsServer dnsServer, int udpPort,
+        string rulesDir)
     {
         // In a chain, "server" and "serverIp" are the jump server: the only hop this PC dials.
         var ssh = Ssh("ssh-out", p.Jump.Enabled ? p.Host : server, p.Jump.Enabled ? p.Port : serverPort,
@@ -172,6 +173,7 @@ static class SingBoxConfig
         if (!p.IPv6)
             root["route"]!["rules"]!.AsArray().Insert(0,
                 new JsonObject { ["ip_version"] = 6, ["action"] = "reject", ["no_drop"] = true });
+        if (p.SplitTunnel) SplitRules.Apply(root, p, rulesDir);
         return root.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
     }
 }

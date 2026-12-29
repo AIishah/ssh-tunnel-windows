@@ -87,7 +87,8 @@ sealed class Supervisor(Profile profile, string singBoxPath) : IDisposable
         HealthCheck.EnsureRoutedToTun();
         var ms = await HealthCheck.RunAsync(null, ct);
         ct.ThrowIfCancellationRequested();
-        Log?.Invoke($"TUN check OK (204) in {ms} ms, DNS {_servers[_dns].Text}. All traffic goes through SSH.");
+        Log?.Invoke($"TUN check OK (204) in {ms} ms, DNS {_servers[_dns].Text}. " +
+            (profile.SplitTunnel ? "Split tunneling is on." : "All traffic goes through SSH."));
     }
 
     /// <summary>The current DNS server if it answers, else the next one in the list that does.</summary>

@@ -19,6 +19,9 @@ public sealed class Profile
     public string Dns { get; set; } = ""; // primary; see DnsServer
     public string Dns2 { get; set; } = ""; // backup; both empty: Cloudflare
     public bool NetworkDns { get; set; }   // use the local network's DNS, outside the tunnel
+    public bool SplitTunnel { get; set; }  // some destinations skip the tunnel; see SplitRules
+    public bool BypassIran { get; set; } = true;
+    public string BypassList { get; set; } = ""; // domains, IPs or CIDR ranges
     public JumpServer Jump { get; set; } = new(); // chain: this PC -> Jump -> Host
 
     /// <summary>What HostKey belongs to; an address can mean another machine behind a jump server.</summary>
