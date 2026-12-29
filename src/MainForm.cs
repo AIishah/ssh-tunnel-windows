@@ -15,6 +15,7 @@ sealed class MainForm : Form
     readonly RoundButton _connect = Btn("Connect", Theme.Accent), _ping = Btn("Ping", Theme.Button);
     readonly RoundButton _loadKey = Btn("Load key...", Theme.Button), _forget = Btn("Forget host key", Theme.Button);
     readonly RoundButton _chain = Btn("Chain: off", Theme.Button), _dns = Btn("", Theme.Button);
+    readonly RoundButton _split = Btn("", Theme.Button);
     readonly Label _keyState = Text_("", 9F, Theme.Soft);
     readonly Label _status = Text_("Disconnected", 14F, Theme.Text), _time = Text_("00:00:00", 10F, Theme.Soft);
     readonly Label _name = Text_("", 12F, Theme.Text), _detail = Text_("", 9F, Theme.Soft);
@@ -85,6 +86,14 @@ sealed class MainForm : Form
             ReadProfile(); // keep what was typed on the Settings tab
             SettingsStore.Save(_profile);
             ShowDns();
+        });
+        _split.Click += (_, _) => Safe(() =>
+        {
+            using var dialog = new SplitDialog(_profile);
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            ReadProfile(); // keep what was typed on the Settings tab
+            SettingsStore.Save(_profile);
+            ShowSplit();
         });
         _connect.Click += async (_, _) => await ToggleAsync();
         _ping.Click += async (_, _) => await PingAsync(fromTray: false);
@@ -301,7 +310,9 @@ sealed class MainForm : Form
         Input(options, _sendBuffer, 130, 112, 106);
         Input(options, _receiveBuffer, 246, 112, 106);
         Caption(options, "DNS", 148);
-        Put(options, _dns, 130, 148, 222, 30);
+        Put(options, _dns, 130, 148, 108, 30);
+        Put(options, _split, 244, 148, 108, 30);
+        _dns.Font = _split.Font = new Font("Segoe UI", 8.5F);
 
         // Log
         var logCard = Put(_pages[2], new CardPanel(), 16, 0, 368, 550);
@@ -377,7 +388,7 @@ sealed class MainForm : Form
         foreach (var box in new[] { _host, _port, _user, _password, _passphrase, _localPort, _sendBuffer, _receiveBuffer })
             box.ReadOnly = !editable;
         _usePassword.AutoCheck = _useKey.AutoCheck = _buffers.AutoCheck = _killSwitch.AutoCheck = _ipv6.AutoCheck = editable;
-        _forget.Enabled = _chain.Enabled = _dns.Enabled = editable;
+        _forget.Enabled = _chain.Enabled = _dns.Enabled = _split.Enabled = editable;
         _loadKey.Enabled = editable && _useKey.Checked;
     }
 
@@ -409,6 +420,7 @@ sealed class MainForm : Form
         _killSwitch.Checked = _profile.KillSwitch;
         _ipv6.Checked = _profile.IPv6;
         ShowDns();
+        ShowSplit();
         _sendBuffer.Text = _profile.SendBuffer.ToString();
         _receiveBuffer.Text = _profile.ReceiveBuffer.ToString();
         _keyState.Text = _profile.PrivateKey.Length > 0 ? "Key stored" : "No key";
@@ -419,6 +431,8 @@ sealed class MainForm : Form
 
     void ShowDns() => _dns.Text = _profile.NetworkDns ? "Network DNS"
         : $"{_profile.Dns}{_profile.Dns2}".Length > 0 ? "Custom DNS" : "Auto (1.1.1.1)";
+
+    void ShowSplit() => _split.Text = _profile.SplitTunnel ? "Split: on" : "Split: off";
 
     void ShowChain() => _chain.Text = _profile.Jump.Enabled ? "Chain: on" : "Chain: off";
 
