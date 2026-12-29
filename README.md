@@ -5,7 +5,13 @@
 A small WinForms (.NET 10) app that sends a Windows 11 PC's traffic through your own SSH server.
 If you already have a server with SSH access, there is no extra VPN server to install for TCP traffic.
 
-<!-- Add a screenshot (hide your server address), then remove this comment: ![SSH Tunnel](docs/screenshot.png) -->
+![SSH Tunnel main window](docs/screenshot.png)
+
+## Download
+
+Get `SshTunnel-Setup.exe` from the [latest release](https://github.com/AIishah/ssh-tunnel-windows/releases/latest) and run it.
+It needs Windows 11 x64 and administrator rights; .NET does not have to be installed.
+The installer is not code signed, so Windows SmartScreen may warn you.
 
 ## Why
 
