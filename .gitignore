@@ -1,0 +1,18 @@
+# build output
+bin/
+obj/
+publish/
+dist/
+.vs/
+*.user
+# downloaded core (fetched by get-singbox.ps1)
+core/
+# never commit these
+settings.json
+*.pem
+*.ppk
+*.key
+id_rsa*
+id_ed25519*
+*.log
+*.zip
